@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python \"C:\\\\Users\\\\53265\\\\Desktop\\\\first cc\\\\pomodoro.py\")",
+      "PowerShell(python \"C:\\\\Users\\\\53265\\\\Desktop\\\\first cc\\\\pomodoro.py\" 2>&1)",
+      "PowerShell(python -c \"import tkinter; print\\('tkinter OK'\\)\")",
+      "PowerShell(python --version 2>&1)",
+      "PowerShell(& \"C:\\\\Users\\\\53265\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\python.exe\" --version 2>&1)",
+      "PowerShell(Start-Process \"C:\\\\Users\\\\53265\\\\Desktop\\\\first cc\\\\pomodoro.html\")",
+      "PowerShell(python -c \"print\\('test'\\)\" 2>&1)",
+      "PowerShell(Add-Type -AssemblyName System.IO.Compression.FileSystem; $zip = [System.IO.Compression.ZipFile]::OpenRead\\('C:\\\\Users\\\\53265\\\\Downloads\\\\_34.密码锁设计.docx'\\); $entry = $zip.GetEntry\\('word/document.xml'\\); $stream = $entry.Open\\(\\); $reader = New-Object System.IO.StreamReader\\($stream\\); $content = $reader.ReadToEnd\\(\\); $reader.Close\\(\\); $stream.Close\\(\\); $zip.Dispose\\(\\); $content -replace '<[^>]+>', ' ' -replace '\\\\s+', ' ')",
+      "PowerShell(New-Item *)",
+      "PowerShell(winget install *)",
+      "PowerShell(git *)",
+      "PowerShell(git config *)",
+      "PowerShell(ssh-keygen *)",
+      "PowerShell(Get-Content *)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); ssh -T git@github.com 2>&1)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); echo y | ssh -T git@github.com 2>&1)",
+      "PowerShell(ssh-keyscan *)",
+      "Bash(git *)",
+      "Bash(ssh *)",
+      "Bash(grep -E \"\\\\\\\\.git|\\\\\\\\.git$\")"
+    ]
+  }
+}

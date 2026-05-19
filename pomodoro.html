@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>番茄钟</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", sans-serif;
+    background: #2b2b2b;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    user-select: none;
+  }
+  .container {
+    text-align: center;
+    width: 340px;
+  }
+  .mode {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    transition: color 0.3s;
+  }
+  .mode.work { color: #e74c3c; }
+  .mode.break { color: #2ecc71; }
+  .timer {
+    font-size: 72px;
+    font-weight: bold;
+    font-family: Consolas, monospace;
+    margin: 10px 0 8px;
+    letter-spacing: 4px;
+  }
+  .count {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 30px;
+  }
+  .buttons { display: flex; gap: 12px; justify-content: center; }
+  .btn {
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 15px;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #fff;
+    transition: filter 0.15s;
+  }
+  .btn:hover { filter: brightness(1.15); }
+  .btn:active { filter: brightness(0.9); }
+  .btn-start { background: #27ae60; }
+  .btn-reset { background: #c0392b; }
+  .btn-skip  { background: #2980b9; }
+  .btn-pause { background: #f39c12; }
+  .ring-wrap {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 8px;
+  }
+  .ring-wrap svg { transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: #444; stroke-width: 6; }
+  .ring-fg { fill: none; stroke-width: 6; stroke-linecap: round; transition: stroke 0.3s; }
+  .ring-fg.work { stroke: #e74c3c; }
+  .ring-fg.break { stroke: #2ecc71; }
+  .timer-inner {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="mode work" id="mode">工作中</div>
+  <div class="ring-wrap">
+    <svg width="220" height="220" viewBox="0 0 220 220">
+      <circle class="ring-bg" cx="110" cy="110" r="100"/>
+      <circle class="ring-fg work" id="ring" cx="110" cy="110" r="100"
+        stroke-dasharray="628.32" stroke-dashoffset="0"/>
+    </svg>
+    <div class="timer-inner">
+      <div class="timer" id="timer">25:00</div>
+    </div>
+  </div>
+  <div class="count" id="count">已完成: 0 个番茄</div>
+  <div class="buttons">
+    <button class="btn btn-start" id="toggleBtn" onclick="toggle()">开始</button>
+    <button class="btn btn-reset" onclick="reset()">重置</button>
+    <button class="btn btn-skip" onclick="skip()">跳过</button>
+  </div>
+</div>
+<script>
+const WORK = 25 * 60, BREAK = 5 * 60, CIRC = 2 * Math.PI * 100;
+let remaining = WORK, running = false, isWork = true, pomodoroCount = 0, intervalId = null;
+
+const $timer = document.getElementById('timer');
+const $mode  = document.getElementById('mode');
+const $count = document.getElementById('count');
+const $ring  = document.getElementById('ring');
+const $btn   = document.getElementById('toggleBtn');
+
+function update() {
+  const m = Math.floor(remaining / 60), s = remaining % 60;
+  $timer.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  $count.textContent = '已完成: ' + pomodoroCount + ' 个番茄';
+
+  const total = isWork ? WORK : BREAK;
+  const progress = 1 - remaining / total;
+  $ring.setAttribute('stroke-dashoffset', CIRC * (1 - progress));
+
+  $mode.textContent = isWork ? '工作中' : '休息中';
+  $mode.className = 'mode ' + (isWork ? 'work' : 'break');
+  $ring.className = 'ring-fg ' + (isWork ? 'work' : 'break');
+}
+
+function tick() {
+  if (remaining <= 0) { finish(); return; }
+  remaining--;
+  update();
+}
+
+function toggle() {
+  if (running) pause(); else start();
+}
+
+function start() {
+  running = true;
+  $btn.textContent = '暂停';
+  $btn.className = 'btn btn-pause';
+  intervalId = setInterval(tick, 1000);
+}
+
+function pause() {
+  running = false;
+  $btn.textContent = '开始';
+  $btn.className = 'btn btn-start';
+  clearInterval(intervalId);
+}
+
+function finish() {
+  pause();
+  if (isWork) {
+    pomodoroCount++;
+    isWork = false;
+    remaining = BREAK;
+    alert('工作结束，休息一下吧！');
+  } else {
+    isWork = true;
+    remaining = WORK;
+    alert('休息结束，继续加油！');
+  }
+  update();
+}
+
+function reset() {
+  pause();
+  isWork = true;
+  remaining = WORK;
+  update();
+}
+
+function skip() {
+  pause();
+  if (isWork) pomodoroCount++;
+  isWork = !isWork;
+  remaining = isWork ? WORK : BREAK;
+  update();
+}
+
+update();
+</script>
+</body>
+</html>
